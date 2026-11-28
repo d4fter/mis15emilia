@@ -59,31 +59,48 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// PARALLAX REAL
+// COPIAR DATOS BANCARIOS
+function copiarDato(texto, boton) {
+  navigator.clipboard.writeText(texto).then(() => {
+    const original = boton.textContent;
+    boton.textContent = "¡Copiado!";
+    setTimeout(() => {
+      boton.textContent = original;
+    }, 1800);
+  });
+}
+
+// DESPLAZAMIENTO DEL HERO + SECCIONES DE FOTO AL HACER SCROLL
 const heroImg = document.querySelector(".hero-img");
+const seccionesFoto = document.querySelectorAll(".seccion-foto");
 let ticking = false;
 
+function actualizarScroll() {
+  const scrollY = window.scrollY;
+  const viewportH = window.innerHeight;
+
+  if (heroImg) {
+    heroImg.style.transform = `translateY(${scrollY * 0.25}px)`;
+  }
+
+  seccionesFoto.forEach((seccion) => {
+    const img = seccion.querySelector(".foto-seccion-img");
+    if (!img) return;
+
+    const rect = seccion.getBoundingClientRect();
+    const progreso = Math.min(1, Math.max(0, (viewportH - rect.top) / (viewportH + rect.height)));
+    const offsetPorcentaje = -28 + progreso * 32;
+    img.style.transform = `translateY(${offsetPorcentaje}%)`;
+  });
+
+  ticking = false;
+}
+
 window.addEventListener("scroll", () => {
-  if (!heroImg || ticking) return;
+  if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(actualizarScroll);
+  }
+}, { passive: true });
 
-  ticking = true;
-  requestAnimationFrame(() => {
-    const scroll = window.scrollY;
-    heroImg.style.transform = `translateY(${scroll * 0.3}px)`;
-    ticking = false;
-  });
-});
-
-// ANIMACION SOLO TEXTO
-const textos = document.querySelectorAll(".titulo, .texto, .nombre");
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.2 });
-
-textos.forEach((el) => observer.observe(el));
+actualizarScroll();
