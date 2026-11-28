@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis 15 - Emilia</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-img" role="img" aria-label="Foto principal de Emilia"></div>
+
+    <!-- TEXTO ENCIMA -->
+    <div class="hero-texto">
+      <h1 class="hero-titulo">¡MIS 15!</h1>
+      <h2 class="hero-nombre">Emilia</h2>
+    </div>
+  </section>
+
+  <section class="bloque b1 animar">
+    <img src="./Fotos/imagen-1.svg" alt="" class="icono">
+
+    <h2 class="titulo">MIS 15 AÑOS</h2>
+    <p class="texto">Llegó esta gran noche…<br>¿Y qué más lindo que compartirla con vos?</p>
+    <h3 class="nombre">Emilia</h3>
+  </section>
+
+  <section class="bloque b2 animar">
+    <h2 class="titulo">Faltan...</h2>
+    <div id="countdown" class="titulo contador" aria-live="polite"></div>
+  </section>
+
+  <section class="bloque blanco animar">
+    <img src="./Fotos/imagen-2.svg" alt="" class="icono">
+    <h2 class="titulo">FIESTA</h2>
+
+    <p class="texto">Sábado 13 de marzo</p>
+    <p class="texto">21:00 a 05:00 hs</p>
+    <p class="texto">Salón: Nombre del salón</p>
+    <p class="texto">Dirección completa</p>
+
+    <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+
+    <div class="galeria">
+      <img src="./Fotos/emi-1.jpeg" alt="Foto de Emilia 1">
+      <img src="./Fotos/emi-2.png" alt="Foto de Emilia 2">
+      <img src="./Fotos/emi-3.png" alt="Foto de Emilia 3">
+      <img src="./Fotos/emi-4.png" alt="Foto de Emilia 4">
+      <img src="./Fotos/emi-1.jpeg" alt="Foto de Emilia 5">
+      <img src="./Fotos/emi-2.png" alt="Foto de Emilia 6">
+      <img src="./Fotos/emi-3.png" alt="Foto de Emilia 7">
+      <img src="./Fotos/emi-4.png" alt="Foto de Emilia 8">
+    </div>
+  </section>
+
+  <section class="bloque b1 animar">
+    <img src="./Fotos/imagen-3.svg" alt="" class="icono">
+    <h2 class="titulo">DRESS CODE</h2>
+    <p class="texto">Elegante</p>
+  </section>
+
+  <section class="bloque b2 animar">
+    <img src="./Fotos/imagen-4.svg" alt="" class="icono">
+    <h2 class="titulo">INSTAGRAM</h2>
+    <p class="texto">Seguime y etiquetá tus fotos</p>
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">@emilia</a>
+  </section>
+
+  <section class="bloque b3 animar">
+    <h2 class="titulo">CONFIRMACIÓN</h2>
+    <p class="texto">Cuento con tu presencia</p>
+    <a href="https://forms.gle/xxxx" target="_blank" rel="noopener noreferrer">Confirmar asistencia</a>
+  </section>
+
+  <section class="bloque b4 animar">
+    <img src="./Fotos/imagen-5.svg" alt="" class="icono">
+    <h2 class="titulo">REGALOS</h2>
+    <p class="texto">El mejor regalo es que vengas, pero si deseás colaborar…</p>
+    <button type="button" onclick="abrirModal()">Ver datos bancarios</button>
+  </section>
+
+  <section class="bloque b1 animar">
+    <p class="texto">Gracias por acompañarme 💖</p>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" onclick="cerrarModal(event)">
+    <div class="modal-contenido">
+      <h2 id="modal-titulo" class="titulo">DATOS BANCARIOS</h2>
+      <p class="texto">Nombre: ______</p>
+      <p class="texto">DNI: ______</p>
+      <p class="texto">CBU: ______</p>
+      <p class="texto">Alias: ______</p>
+      <p class="texto">Banco: ______</p>
+      <p class="texto">Buzón disponible 🎁</p>
+      <button type="button" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
